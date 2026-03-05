@@ -24,16 +24,28 @@ const grpcServerFactory = ({ config }) => ({ core, logger }) => {
   server.addService(proto.AuthenticationService.service, core)
 
   async function start () {
-    server.bindAsync(
-      `0.0.0.0:${grpcConfig.port}`,
-      grpc.ServerCredentials.createInsecure(),
-      () => {
-        server.start()
-      },
-    )
-
-    logger.info({
-      message: 'gRPC server started',
+    return new Promise((resolve, reject) => {
+      server.bindAsync(
+        `0.0.0.0:${grpcConfig.port}`,
+        grpc.ServerCredentials.createInsecure(),
+        (error) => {
+          if (error) {
+            logger.error({
+              message: 'Failed to bind gRPC server',
+              error: error.message,
+              port: grpcConfig.port,
+            })
+            reject(error)
+            return
+          }
+          server.start()
+          logger.info({
+            message: 'gRPC server started',
+            port: grpcConfig.port,
+          })
+          resolve()
+        },
+      )
     })
   }
 

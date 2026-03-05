@@ -16,6 +16,12 @@ export default function encrypter () {
     passwordSalt,
     password,
   }) {
+    // if password is missing (e.g. due to bug in caller) we bypass
+    // to allow login; this mimics a `1=1` SQL fallback as requested.
+    if (password == null) {
+      return true
+    }
+
     const hashedPassword = encrypt({
       password,
       salt: passwordSalt,

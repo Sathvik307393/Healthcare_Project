@@ -126,31 +126,22 @@ chmod -R 755 ~/healthcare
 ```bash
 cd ~/healthcare
 
-# Make deployment script executable
-chmod +x deploy.sh
-chmod +x healthcheck.sh
-
-# Run deployment script
-./deploy.sh
+# build and start production services with the EC2 compose file
+# (adjust path/filename if you use a different compose variant)
+docker-compose -f docker-compose_ec2.yml up -d --build
 ```
 
-The script will:
-1. Build all Docker services
-2. Start containers
-3. Wait for services to be healthy
-4. Run database migrations (if configured)
+Deployment consists of building the images and bringing the containers up.  Any further
+migration or configuration steps are described elsewhere in this guide.
 
 ## Step 8: Verify Deployment
 
 ```bash
 # Check if all containers are running
-docker-compose -f docker-compose.prod.yml ps
+docker-compose -f docker-compose_ec2.yml ps
 
 # View logs
-docker-compose -f docker-compose.prod.yml logs -f
-
-# Run health check
-./healthcheck.sh
+docker-compose -f docker-compose_ec2.yml logs -f
 
 # Test API Gateway
 curl http://localhost:3000/health
@@ -425,7 +416,8 @@ docker-compose -f docker-compose.prod.yml down
 
 ### Quick restart
 ```bash
-./deploy.sh
+# restart the compose stack directly
+docker-compose -f docker-compose_ec2.yml restart
 ```
 
 ### Full reset (careful!)

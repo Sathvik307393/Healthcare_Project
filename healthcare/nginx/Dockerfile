@@ -11,9 +11,9 @@ COPY nginx.conf /etc/nginx/nginx.conf
 RUN mkdir -p /var/log/nginx && \
     chmod 755 /var/log/nginx
 
-# Health check - Simple TCP check on port 80
-HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-    CMD wget --quiet --tries=1 --spider http://localhost/ || exit 1
+# Health check - Verify frontend is responding
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+    CMD curl -f http://localhost/ > /dev/null 2>&1 || exit 1
 
 # Expose port 80 only (HTTP)
 EXPOSE 80

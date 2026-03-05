@@ -18,7 +18,7 @@ export default function dynamoDbFactory ({ config, logger }) {
           secretAccessKey: config.dynamo.aws_secret_access_key,
         })
 
-        dynamoose.aws.ddb.local(`${config.dynamo.endpoint}:${config.dynamo.port}`)
+        dynamoose.aws.ddb.local(config.dynamo.endpoint)
       }
 
       dynamoose.aws.sdk.config.update({

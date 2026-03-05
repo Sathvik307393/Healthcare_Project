@@ -14,7 +14,7 @@ function applicationFactory () {
       })
 
       await postgresDatabase.start()
-      grpcServer.start()
+      await grpcServer.start()
     } catch (error) {
       logger.error({
         message: 'Unexpected error starting application',
@@ -33,7 +33,7 @@ function applicationFactory () {
       })
 
       await postgresDatabase.stop()
-      grpcServer.stop()
+      await grpcServer.stop()
     } catch (error) {
       logger.error(error)
     }

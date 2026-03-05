@@ -151,34 +151,13 @@ This document summarizes all changes made to prepare the Healthcare microservice
 
 ### 6. Deployment Scripts
 
-#### deploy.sh (New)
-**Features:**
-- Comprehensive deployment automation
-- Prerequisites validation (Docker, Docker Compose)
-- .env file validation
-- Service pulling and building
-- Container orchestration (stop/start)
-- Health check verification
-- Database migration support structure
-- Post-deployment instructions
+*The helper scripts (`deploy.sh`, `healthcheck.sh`, `restart.sh`) that were originally
+introduced for managing a `docker-compose.prod.yml` stack have been removed from the
+repository.  A production compose file (`docker-compose.prod.yml`) is not shipped, and
+deployment is now performed directly with the `docker-compose_ec2.yml` file or via the
+instructions contained in the EC2 deployment guide.*
 
-#### healthcheck.sh (New)
-**Checks:**
-- API Gateway health endpoint
-- Frontend availability
-- PostgreSQL connectivity
-- DynamoDB availability
-- Container status display
-
-#### restart.sh (New)
-**Commands:**
-- `restart` - Restart all services
-- `stop` - Stop all services
-- `start` - Start all services
-- `logs` - View service logs
-- `status` - Show service status
-- `clean` - Clean Docker artifacts
-- `rebuild` - Rebuild and restart
+### 7. Configuration Files
 
 ### 7. Configuration Files
 
@@ -186,7 +165,6 @@ This document summarizes all changes made to prepare the Healthcare microservice
 **Added Entries:**
 - `.env` and environment files
 - Certificates (*.pem, *.key, *.crt)
-- Production scripts (deploy.sh, etc.)
 - Logs and backups
 - Sensitive files and directories
 
@@ -332,11 +310,14 @@ sudo systemctl enable certbot.timer
 ## Next Steps
 
 1. Copy `.env.example` to `.env` and configure
-2. Run `./deploy.sh` to deploy
+2. Deploy the stack using the EC2 compose file, e.g.: 
+   ```bash
+   docker-compose -f docker-compose_ec2.yml up -d --build
+   ```
 3. Configure DNS records
 4. Set up SSL certificates with Let's Encrypt
-5. Run health checks: `./healthcheck.sh`
-6. Monitor logs: `docker-compose -f docker-compose.prod.yml logs -f`
+5. Monitor logs: `docker-compose -f docker-compose_ec2.yml logs -f`
+
 
 ## Rollback Procedure
 

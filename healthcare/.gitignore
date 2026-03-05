@@ -55,11 +55,8 @@ Thumbs.db
 
 # Production & Deployment
 /docker-compose.prod.yml
-/deploy.sh
-/healthcheck.sh
-/restart.sh
 /.dockerignore
-/nginx/logs/
+/nginx/logs/  # scripts removed from repo
 
 # Database
 *.sql
