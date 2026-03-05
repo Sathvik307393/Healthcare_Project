@@ -664,17 +664,8 @@
             document.getElementById('login-password').value = password;
           }, 1500);
         } else {
-          // Check if user already exists
-          const errorMsg = typeof data === 'object' ? data.error : data;
-          if (errorMsg && errorMsg.includes('already exists')) {
-            const resElement = document.getElementById('reg-res');
-            resElement.innerHTML = `<div>${errorMsg}</div><button style="margin-top: 15px; padding: 10px 20px; background: #5b7fbf; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;" onclick="document.getElementById('login-email').value = '${email}'; showSection('login');">Go to Login</button>`;
-            resElement.classList.add('show');
-            resElement.classList.add('error');
-            resElement.classList.remove('success');
-          } else {
-            showToast(typeof data === 'object' ? data.error : data || text, false);
-          }
+          // Just use toast for all errors
+          showToast(typeof data === 'object' ? data.error : data || text, false);
         }
       } catch (error) {
         showToast('Network error: ' + error.message, false);
