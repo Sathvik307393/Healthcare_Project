@@ -61,14 +61,15 @@ function httpServerFactory ({
   }))
   
   // HTTPS enforcement for production
-  if (process.env.NODE_ENV === 'production') {
-    server.use((req, res, next) => {
-      if (!req.secure && req.get('x-forwarded-proto') !== 'https') {
-        return res.redirect(301, `https://${req.get('host')}${req.url}`)
-      }
-      next()
-    })
-  }
+  // TODO: Enable this after setting up SSL certificates with Let's Encrypt
+  // if (process.env.NODE_ENV === 'production') {
+  //   server.use((req, res, next) => {
+  //     if (!req.secure && req.get('x-forwarded-proto') !== 'https') {
+  //       return res.redirect(301, `https://${req.get('host')}${req.url}`)
+  //     }
+  //     next()
+  //   })
+  // }
   
   server.use(routes)
 
